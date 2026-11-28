@@ -1,0 +1,31 @@
+meta {
+  name: Creditos - Alterar
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{URL_SERVER}}/creditos/9798
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{TOKEN}}
+}
+
+body:json {
+  {  
+    "categoriaId":0,
+    "descricao":"SALARIO ITAU",
+    "dataCredito":"2026-01-27",
+    "valor":10000.00,
+    "observacao":"SALARIO LIQUIDO SEM DESCONTOS",
+    "recorrente":true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

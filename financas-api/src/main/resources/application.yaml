@@ -5,11 +5,23 @@ spring:
   application:
     name: financas-api
 
+  threads:
+    virtual:
+      enabled: true
+
   datasource:
     url: ${AWS_RDS_URL:}
     username: ${AWS_RDS_USER:admin}
     password: ${AWS_RDS_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cache:
+    type: caffeine
+    cache-names:
+      - dashboardCache
+    caffeine:
+      spec: expireAfterWrite=5m,maximumSize=10
+
 
 #    # Configurações do Pool de Conexões (HikariCP)
 #    hikari:
@@ -49,7 +61,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, beans
+        include: health, beans, metrics, caches
   endpoint:
     health:
       show-details: always
