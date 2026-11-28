@@ -41,27 +41,6 @@ public class  RegraController {
         this.buscarRegrasPorUsuario = buscarRegrasPorUsuario;
     }
 
-//    @PostMapping
-//    @PreAuthorize("hasAnyAuthority('ADMIN', 'BASICO')")
-//    public ResponseEntity<?> inserirRegraRapida(
-//            @RequestBody @Valid RegraRapidaRequest request,
-//            JwtAuthenticationToken token
-//    ){
-//        ScopedSpan span = tracer.startScopedSpan("regra-inserir-rapida");
-//        try{
-//            var usuarioId = extrairUsuarioIdDoToken(token);
-//            var regra = request.toModel();
-//            regra.setUsuarioId(usuarioId);
-//            inserirRegraUseCase.executar(regra);
-//            return ResponseEntity.ok().build();
-//        } catch (Exception exception) {
-//            log.error("Erro: {}", exception.getMessage());
-//            throw new RuntimeException(exception);
-//        } finally {
-//            span.end();
-//        }
-//    }
-
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ADMIN', 'BASICO')")
     public ResponseEntity<?> inserir(

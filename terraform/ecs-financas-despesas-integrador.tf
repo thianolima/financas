@@ -216,12 +216,8 @@ resource "aws_appautoscaling_target" "autoscaling_financas_despesas_integrador" 
   scalable_dimension = "ecs:service:DesiredCount"
   resource_id        = "service/${aws_ecs_cluster.ecs_cluster_financas.name}/${aws_ecs_service.ecs_service_financas_despesas_integrador.name}"
 
-  min_capacity = 0
+  min_capacity = var.ecs_tasks_desejadas
   max_capacity = 1
-
-  lifecycle {
-    ignore_changes = [min_capacity, max_capacity]
-  }
 }
 
 resource "aws_appautoscaling_scheduled_action" "autoscaling_scheduled_financas_despesas_integrador" {

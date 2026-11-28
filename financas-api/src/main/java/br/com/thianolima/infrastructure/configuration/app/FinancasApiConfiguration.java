@@ -51,6 +51,13 @@ public class FinancasApiConfiguration {
     }
 
     @Bean
+    public BuscarCreditosPorUsuarioUseCase criarBuscarCreditosPorUsuarioUseCase(
+            BuscarCreditosPorUsuario buscarCreditosPorUsuario
+    ) {
+        return new BuscarCreditosPorUsuarioUseCase(buscarCreditosPorUsuario);
+    }
+
+    @Bean
     public BuscarCategoriasPorUsuarioUseCase criarBuscarCategoriasPorUsuarioUseCase(
             BuscarCategoriasPorUsuario buscarCategoriasPorUsuario
     ){
@@ -109,6 +116,35 @@ public class FinancasApiConfiguration {
                 buscarCategoriaPorId,
                 buscarTagPorNome
         );
+    }
+
+    @Bean
+    public InserirCreditoUseCase criarInserirCreditoUseCase(
+            SalvarCredito salvarCredito,
+            BuscarCategoriaPorId buscarCategoriaPorId
+    ) {
+        return new InserirCreditoUseCase(salvarCredito, buscarCategoriaPorId);
+    }
+
+    @Bean
+    public AlterarCreditoUseCase criarAlterarCreditoUseCase(
+            SalvarCredito salvarCredito,
+            BuscarCreditoPorId buscarCreditoPorId,
+            BuscarCategoriaPorId buscarCategoriaPorId
+    ) {
+        return new AlterarCreditoUseCase(
+                salvarCredito,
+                buscarCreditoPorId,
+                buscarCategoriaPorId
+        );
+    }
+
+    @Bean
+    public ExcluirCreditoUseCase criarExcluirCreditoUseCase(
+            ExcluirCredito excluirCredito,
+            BuscarCreditoPorId buscarCreditoPorId
+    ) {
+        return new ExcluirCreditoUseCase(excluirCredito, buscarCreditoPorId);
     }
 
     @Bean

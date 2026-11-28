@@ -1,0 +1,26 @@
+meta {
+  name: Creditos - Listar
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{URL_SERVER}}/creditos?anomes=202611&tipo=AVULSO&categoria=16
+  body: none
+  auth: bearer
+}
+
+params:query {
+  anomes: 202611
+  tipo: AVULSO
+  categoria: 16
+}
+
+auth:bearer {
+  token: {{TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Creditos - Inserir
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{URL_SERVER}}/creditos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{TOKEN}}
+}
+
+body:json {
+  {  
+    "categoriaId":0,
+    "descricao":"PIX STEPHANY",
+    "dataCredito":"2026-11-27",
+    "valor":200.00,
+    "observacao":"PRESENTE",
+    "recorrente":true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
